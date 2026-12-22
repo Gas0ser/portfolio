@@ -93,10 +93,8 @@ h2.big{font-size:clamp(44px,8vw,112px)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
-.portrait{position:relative;aspect-ratio:4/5;max-width:380px;width:100%;margin-inline:auto}
-.portrait-box{position:absolute;inset:0;border-radius:24px;background:linear-gradient(160deg,#7a6cff33,#35e0c022);border:1px dashed var(--mute);display:grid;place-items:center;color:var(--mute);font-size:18px}
-.ring{position:absolute;inset:-14px;border:1px solid var(--a);border-radius:34px;opacity:.5;animation:drift 9s ease-in-out infinite}
+.about{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.about-text{width:100%;max-width:760px}
 .about-text p{color:var(--body);margin-bottom:18px}
 blockquote{border-inline-start:3px solid var(--a);padding:6px 18px;color:var(--mute);margin:22px 0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
@@ -221,16 +219,10 @@ html[data-theme="light"] .timeline{box-shadow:0 30px 70px -35px #14161f55}
 .pill:first-child{direction:inherit}
 html[lang="en"] .name{line-height:1.05;row-gap:0}
 .name{row-gap:0}
-.ring{animation:ringf 8s ease-in-out infinite}
-@keyframes ringf{0%,100%{transform:translate(0)}50%{transform:translate(8px,-8px)}}
 .ph i::after{border-inline-start:0!important;border-inline-end:0!important;border-left:15px solid var(--a)!important;border-right:0!important;transform:translate(-35%,-50%)!important}
 
 .ba-grid{display:block}.pane.wide{max-width:900px;margin-inline:auto}
-.portrait-box{border-style:solid;overflow:hidden;padding:0}.portrait-box img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
 
-.portrait-box{border-color:#35e0c04d;box-shadow:0 0 0 6px #7a6cff14,0 30px 70px -20px #7a6cff66,0 0 60px #35e0c01f}
-.portrait-box::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,#7a6cff26 0%,transparent 45%,#35e0c01f 100%),linear-gradient(to top,var(--bg) -10%,transparent 28%);mix-blend-mode:normal;opacity:.55}
-.portrait-box img{filter:saturate(.95) contrast(1.03)}
 
 .caret{display:none}.role.swap{display:inline-block;animation:roleIn .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes roleIn{from{opacity:0;transform:translateY(.5em);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
@@ -262,7 +254,7 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
 .cur.on{opacity:.85}.cur.hot{width:62px;height:62px;margin:-31px 0 0 -31px;background:#35e0c01a}
 .btn,.tg,.logo{will-change:transform}
 .magnet{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.orb,.portrait{will-change:transform}
+.orb{will-change:transform}
 @media(hover:none),(pointer:coarse){.cur{display:none}}
 @media(prefers-reduced-motion:reduce){.cur{display:none}.pane:hover{transform:none}}
 .stats .tools-stat{font-size:13px;letter-spacing:0;white-space:nowrap;padding-top:12px}
@@ -332,10 +324,6 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
 </div>
 
 <section id="about" class="section about">
-  <div class="portrait reveal tilt">
-    <div class="portrait-box"><img src="1-me.jpg" alt="Jasser Sherif"></div>
-    <i class="ring"></i>
-  </div>
   <div class="about-text">
     <p class="label mono reveal"><span data-ar="عني / ABOUT" data-en="ABOUT">عني / ABOUT</span></p>
     <h2 class="reveal" data-ar-html="الإيقاع هو &lt;span class=&quot;aurora&quot;&gt;اللي بيفرّق.&lt;/span&gt;" data-en-html="Rhythm is what &lt;span class=&quot;aurora&quot;&gt;makes the difference.&lt;/span&gt;">الإيقاع هو <span class="aurora">اللي بيفرّق.</span></h2>
@@ -503,12 +491,11 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
     cnt.forEach(function(el){co.observe(el);});
   }
   if(!rm){
-    // scroll parallax: orbs drift, portrait floats, marquee reacts to scroll speed
-    var orbs=document.querySelectorAll('.orb'),por=document.querySelector('.portrait'),lastY=scrollY,vel=0,trk=document.querySelector('.ribbon .track');
+    // scroll parallax: orbs drift, marquee reacts to scroll speed
+    var orbs=document.querySelectorAll('.orb'),lastY=scrollY,vel=0,trk=document.querySelector('.ribbon .track');
     (function par(){
       var y=scrollY;vel+=((y-lastY)-vel)*.12;lastY=y;
       orbs.forEach(function(o,i){o.style.translate='0 '+(y*(i?-.08:.12))+'px';});
-      if(por&&y<innerHeight*2.2){var r=por.getBoundingClientRect();por.style.translate='0 '+(-(r.top-innerHeight*.5)*.05)+'px';}
       if(trk&&trk.getAnimations){var an=trk.getAnimations()[0];if(an)an.playbackRate=1+Math.min(Math.abs(vel)*.6,5);}
       requestAnimationFrame(par);
     })();
