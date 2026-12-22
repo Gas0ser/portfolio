@@ -172,7 +172,14 @@ window.REVIEWS = [
     }
   }
 
-  function refresh() { applyPlaceholders(); render(); }
+  function wireCta() {
+    /* The empty-state button is a plain #revForm anchor; this keeps the card
+       heading visible above the form when the browser jumps to it. */
+    var formEl = document.getElementById('revForm');
+    if (formEl) formEl.style.scrollMarginTop = (window.innerWidth <= 820 ? '150px' : '200px');
+  }
+
+  function refresh() { applyPlaceholders(); render(); wireCta(); }
   window.__renderReviews = refresh;
 
   var langBtn = document.getElementById('langBtn');
