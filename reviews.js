@@ -173,10 +173,15 @@ window.REVIEWS = [
   }
 
   function wireCta() {
-    /* The empty-state button is a plain #revForm anchor; this keeps the card
-       heading visible above the form when the browser jumps to it. */
-    var formEl = document.getElementById('revForm');
-    if (formEl) formEl.style.scrollMarginTop = (window.innerWidth <= 820 ? '150px' : '200px');
+    /* The empty-state button jumps to the form card itself (not the inner
+       form) so its heading stays visible under the fixed nav. */
+    var card = document.querySelector('.rev-form-card');
+    if (!card) return;
+    if (!card.id) card.id = 'reviewFormCard';
+    card.style.scrollMarginTop = window.innerWidth <= 820 ? '80px' : '90px';
+    var grid = document.getElementById('revGrid');
+    var cta = grid && grid.querySelector('.rev-cta');
+    if (cta) cta.setAttribute('href', '#reviewFormCard');
   }
 
   function refresh() { applyPlaceholders(); render(); wireCta(); }
