@@ -570,11 +570,11 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
           if(v.dataset.user==='1')return;
           v.pause();v.muted=false;
         });
-      }else{
-        v.addEventListener('click',function(){
-          if(v.paused){v.muted=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
-        });
       }
+      // tap (and any click on a paused video) starts it with sound
+      v.addEventListener('click',function(){
+        if(v.paused){v.muted=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
+      });
     });
   })();
   // nav + progress
