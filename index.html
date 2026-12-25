@@ -230,6 +230,7 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
 /* ---- v4 additions ---- */
 .pane video{display:block}.pane.wide{aspect-ratio:16/9}
 .pane.wide.vert{aspect-ratio:9/16;max-width:360px}
+.pane .tapstart{position:absolute;inset:0;z-index:3;cursor:pointer;background:transparent}
 .vdesc{max-width:56ch;margin:14px auto 0;color:var(--body);font-size:15.5px;line-height:1.9;text-align:center}
 .vlink{display:inline-block;margin:10px auto 0;font-size:13px;color:var(--mute);border-bottom:1px dashed var(--line);transition:color .3s}
 .vlink:hover{color:var(--a)}.ba{text-align:start}
@@ -570,11 +571,18 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
           if(v.dataset.user==='1')return;
           v.pause();v.muted=false;
         });
+      }else{
+        // touch: one tap anywhere on the video starts it with sound
+        var ov=document.createElement('div');
+        ov.className='tapstart';
+        ov.addEventListener('click',function(e){
+          e.preventDefault();e.stopPropagation();
+          v.muted=false;
+          var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+          if(ov.parentNode)ov.parentNode.removeChild(ov);
+        });
+        v.parentNode.appendChild(ov);
       }
-      // tap (and any click on a paused video) starts it with sound
-      v.addEventListener('click',function(){
-        if(v.paused){v.muted=false;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}
-      });
     });
   })();
   // nav + progress
