@@ -67,25 +67,19 @@ window.REVIEWS = [
     return h;
   }
 
-  function emptyHTML() {
-    var en = lang() === 'en';
-    var h = '<div class="rev-empty">';
-    h += '<span class="rev-badge" aria-hidden="true">”</span>';
-    h += '<div class="rev-stars" aria-hidden="true">' + starsHTML(5) + '</div>';
-    h += '<b>' + (en ? 'No reviews published yet' : 'لسه مفيش تقييمات منشورة') + '</b>';
-    h += '<p>' + (en
-      ? 'This space is kept for the first one. If we have worked together, write yours in the form below, and it appears here once it has been checked.'
-      : 'المساحة دي محجوزة لأول تقييم. لو اشتغلنا مع بعض، اكتب رأيك في الفورم اللي تحت، وأول ما يتراجع هيظهر هنا.') + '</p>';
-    h += '<a class="rev-cta" href="#revForm">' + (en ? 'Write the first review' : 'اكتب أول تقييم') + '</a>';
-    h += '</div>';
-    return h;
-  }
-
   function render() {
     var grid = document.getElementById('revGrid');
     if (!grid) return;
+    var invite = document.getElementById('revInvite');
     var list = (window.REVIEWS || []).filter(function (r) { return r && r.text; });
-    grid.innerHTML = list.length ? list.map(cardHTML).join('') : emptyHTML();
+    if (list.length) {
+      grid.innerHTML = list.map(cardHTML).join('');
+      grid.style.display = '';
+    } else {
+      grid.innerHTML = '';
+      grid.style.display = 'none';
+    }
+    if (invite) invite.style.display = list.length ? 'none' : '';
   }
 
   function applyPlaceholders() {
@@ -175,9 +169,7 @@ window.REVIEWS = [
     if (!card) return;
     if (!card.id) card.id = 'reviewFormCard';
     card.style.scrollMarginTop = window.innerWidth <= 820 ? '80px' : '90px';
-    var grid = document.getElementById('revGrid');
-    var cta = grid && grid.querySelector('.rev-cta');
-    if (cta) cta.setAttribute('href', '#reviewFormCard');
+
   }
 
   function refresh() { applyPlaceholders(); render(); wireCta(); }
@@ -188,4 +180,5 @@ window.REVIEWS = [
 
   refresh();
 })();
+
 
