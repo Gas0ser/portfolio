@@ -577,7 +577,7 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
         ov.className='tapstart';
         ov.addEventListener('click',function(e){
           e.preventDefault();e.stopPropagation();
-          v.muted=false;
+          v.dataset.user='1';v.muted=false;
           var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
           if(ov.parentNode)ov.parentNode.removeChild(ov);
         });
