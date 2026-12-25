@@ -101,8 +101,6 @@ window.REVIEWS = [
   var rating = 0;
   var form = document.getElementById('revForm');
   var nameEl = document.getElementById('rfName');
-  var roleEl = document.getElementById('rfRole');
-  var projEl = document.getElementById('rfProject');
   var textEl = document.getElementById('rfText');
   var errEl = document.getElementById('rfErr');
   var doneEl = document.getElementById('rfDone');
@@ -113,8 +111,6 @@ window.REVIEWS = [
     var en = lang() === 'en';
     var lines = [en ? "Review for Jasser's portfolio:" : 'تقييم على موقع جاسر:', ''];
     if (nameEl.value.trim()) lines.push((en ? 'Name: ' : 'الاسم: ') + nameEl.value.trim());
-    if (roleEl.value.trim()) lines.push((en ? 'Role: ' : 'الشغل: ') + roleEl.value.trim());
-    if (projEl.value.trim()) lines.push((en ? 'Project: ' : 'المشروع: ') + projEl.value.trim());
     if (rating) {
       var s = '';
       for (var i = 1; i <= 5; i++) s += i <= rating ? '★' : '☆';
@@ -192,3 +188,4 @@ window.REVIEWS = [
 
   refresh();
 })();
+
