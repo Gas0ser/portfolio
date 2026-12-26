@@ -241,6 +241,19 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
 .pane{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s,background-color .4s}
 .pane:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 30px 70px -30px var(--b),0 0 0 1px #35e0c040}
 .ba{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.bas{position:relative;max-width:420px;margin-inline:auto;aspect-ratio:9/16;overflow:hidden;border-radius:18px;background:#000;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.bas .bas-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block;pointer-events:none}
+.bas .bas-after{clip-path:inset(0 0 0 var(--pos,50%))}
+.bas-tag{position:absolute;top:12px;z-index:2;font-size:13px;padding:3px 14px;border-radius:999px;background:#090b12cc;border:1px solid var(--line);color:var(--body);backdrop-filter:blur(6px)}
+.bas-tag-b{left:12px}
+.bas-tag-a{right:12px;color:var(--a);border-color:#35e0c066}
+.bas-handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:48px;transform:translateX(-50%);z-index:3;display:grid;place-items:center;cursor:ew-resize;touch-action:none;outline:none}
+.bas-handle:focus-visible .bas-knob{box-shadow:0 0 0 3px #35e0c0}
+.bas-line{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 14px #000a}
+.bas-knob{width:44px;height:44px;border-radius:50%;background:#eef0f6;color:#04201a;display:grid;place-items:center;box-shadow:0 8px 22px #000a;transition:transform .2s}
+.bas-handle:active .bas-knob{transform:scale(.94)}
+.bas-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.08em;color:#04201a;background:#35e0c0e0;padding:5px 14px;border-radius:999px;transition:opacity .35s}
+.bas.used .bas-hint{opacity:0}
 .svc{position:relative;flex-wrap:wrap;overflow:hidden;border-radius:6px}
 .svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
 .svc:hover::before{opacity:1}
@@ -411,9 +424,19 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
   <h2 class="reveal" data-ar-html="الفرق &lt;span class=&quot;aurora&quot;&gt;بيبان.&lt;/span&gt;" data-en-html="See the &lt;span class=&quot;aurora&quot;&gt;difference.&lt;/span&gt;">الفرق <span class="aurora">بيبان.</span></h2>
     <div class="ba reveal">
       <h3 data-ar="٠١ · قبل / بعد" data-en="01 · Before / After">٠١ · قبل / بعد</h3>
-      <figure class="pane wide"><video playsinline controls preload="none" poster="7-poster6.jpg"><source src="https://github.com/Gas0ser/portfolio/releases/download/videos/7-p6.mp4" type="video/mp4"></video></figure>
+      <figure class="pane bas" data-ba="1">
+        <video class="bas-v bas-before" playsinline muted preload="none" poster="8-ba-poster-before.jpg"><source src="8-ba-before.mp4" type="video/mp4"></video>
+        <video class="bas-v bas-after" playsinline muted preload="none" poster="8-ba-poster-after.jpg"><source src="8-ba-after.mp4" type="video/mp4"></video>
+        <span class="bas-tag bas-tag-b"><span data-ar="قبل" data-en="Before">قبل</span></span>
+        <span class="bas-tag bas-tag-a"><span data-ar="بعد" data-en="After">بعد</span></span>
+        <div class="bas-handle" role="slider" tabindex="0" aria-label="اسحب للمقارنة بين قبل وبعد" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="bas-line"></span>
+          <span class="bas-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <span class="bas-hint mono"><span data-ar="اسحب" data-en="Drag">اسحب</span> ↔</span>
+      </figure>
       <p class="vdesc" data-ar="تلوين، وموشن جرافيك، وساوند ديزاين، وميوزك، وسبتايتلز عربي" data-en="Colour grade, motion graphics, sound design, music and Arabic subtitles">تلوين، وموشن جرافيك، وساوند ديزاين، وميوزك، وسبتايتلز عربي</p>
-      <a class="vlink" href="https://github.com/Gas0ser/portfolio/releases/download/videos/7-p6.mp4" target="_blank" rel="noopener"><span data-ar="لو الفيديو ما اشتغلش، افتحه من هنا" data-en="If the video does not play, open it here">لو الفيديو ما اشتغلش، افتحه من هنا</span></a>
+      <a class="vlink" href="https://github.com/Gas0ser/portfolio/releases/download/videos/7-p6.mp4" target="_blank" rel="noopener"><span data-ar="الفيديو الكامل بالإعلان والصوت" data-en="The full video with sound">الفيديو الكامل بالإعلان والصوت</span></a>
     </div>
     <div class="ba reveal">
       <h3 data-ar="٠٢ · قبل / بعد" data-en="02 · Before / After">٠٢ · قبل / بعد</h3>
@@ -558,7 +581,7 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
   });
   // videos: play on their own while they sit mid-screen, silent hover preview (desktop), tap for sound (touch)
   (function(){
-    var vids=[].slice.call(document.querySelectorAll('#beforeafter video'));
+    var vids=[].slice.call(document.querySelectorAll('#beforeafter video:not(.bas-v)'));
     if(!vids.length)return;
     var canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
     var saveData=!!(navigator.connection&&navigator.connection.saveData);
@@ -614,6 +637,64 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
       });
     },{rootMargin:'-28% 0px -28% 0px',threshold:0});
     vids.forEach(function(v){ob.observe(v);});
+  })();
+  // before/after: drag the divider, both sides play together and stay muted
+  (function(){
+    var boxes=[].slice.call(document.querySelectorAll('.bas'));
+    if(!boxes.length)return;
+    var conn=navigator.connection||{},slow=!!(navigator.connection&&navigator.connection.saveData)||/^(slow-2g|2g)$/.test(conn.effectiveType||'');
+    boxes.forEach(function(box){
+      var b=box.querySelector('.bas-before'),a=box.querySelector('.bas-after'),h=box.querySelector('.bas-handle');
+      if(!b||!a||!h)return;
+      function setPos(p,byUser){
+        p=Math.max(0,Math.min(100,p));
+        box.style.setProperty('--pos',p+'%');
+        h.setAttribute('aria-valuenow',Math.round(p));
+        if(byUser)box.classList.add('used');
+      }
+      setPos(50,false);
+      function sync(){
+        if(a.readyState<1||b.readyState<1)return;
+        var d=a.currentTime-b.currentTime;
+        if(Math.abs(d)>0.2){try{a.currentTime=b.currentTime;}catch(e){}}
+      }
+      b.addEventListener('timeupdate',sync);
+      b.addEventListener('play',function(){var p=a.play();if(p&&p.catch)p.catch(function(){});sync();});
+      b.addEventListener('pause',function(){a.pause();});
+      b.addEventListener('ended',function(){try{a.currentTime=0;b.currentTime=0;}catch(e){}b.play();a.play();});
+      var drag=false;
+      function at(clientX){
+        var r=box.getBoundingClientRect();
+        setPos(((clientX-r.left)/r.width)*100,true);
+      }
+      box.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse'&&e.button!==0)return;
+        drag=true;box.setPointerCapture&&box.setPointerCapture(e.pointerId);at(e.clientX);
+      });
+      box.addEventListener('pointermove',function(e){if(drag)at(e.clientX);});
+      function end(){drag=false;}
+      box.addEventListener('pointerup',end);
+      box.addEventListener('pointercancel',end);
+      h.addEventListener('keydown',function(e){
+        var cur=parseFloat(h.getAttribute('aria-valuenow'))||50;
+        if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();setPos(cur-5,true);}
+        if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();setPos(cur+5,true);}
+        if(e.key==='Home'){e.preventDefault();setPos(0,true);}
+        if(e.key==='End'){e.preventDefault();setPos(100,true);}
+      });
+      if(slow||!('IntersectionObserver' in window))return;
+      var timer=0;
+      var ob=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.isIntersecting){
+          if(timer)return;
+          timer=setTimeout(function(){timer=0;var p=b.play();if(p&&p.catch)p.catch(function(){});sync();},600);
+        }else{
+          if(timer){clearTimeout(timer);timer=0;}
+          b.pause();a.pause();
+        }
+      });},{rootMargin:'-28% 0px -28% 0px',threshold:0});
+      ob.observe(box);
+    });
   })();
   // nav + progress
   var nav=document.getElementById('nav'),pr=document.getElementById('progress');
