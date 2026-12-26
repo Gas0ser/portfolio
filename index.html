@@ -333,7 +333,8 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
     <a href="#tools"><span data-ar="الأدوات" data-en="Tools">الأدوات</span></a>
     <a href="#beforeafter"><span data-ar="شغلي" data-en="Work">شغلي</span></a>
     <a href="#services"><span data-ar="خدماتي" data-en="Services">خدماتي</span></a>
-    <a href="#reviews"><span data-ar="آراء" data-en="Reviews">آراء</span></a>
+    <!-- HIDDEN 2026-12-26: nav link to the reviews section (restore with the section) -->
+    <!-- <a href="#reviews"><span data-ar="آراء" data-en="Reviews">آراء</span></a> -->
     <a href="#contact"><span data-ar="تواصل" data-en="Contact">تواصل</span></a>
   </nav>
   <div class="tools-bar">
@@ -457,6 +458,8 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
     </div>
 </section>
 
+<!-- HIDDEN 2026-12-26: reviews section off the page until there is a real review.
+     To restore: delete this line and the closing marker line below, un-comment the nav link, and un-comment reviews.js.
 <section id="reviews" class="section">
   <p class="label mono reveal"><span data-ar="آراء / REVIEWS" data-en="REVIEWS">آراء / REVIEWS</span></p>
   <h2 class="reveal" data-ar-html="الناس اللي اشتغلت &lt;span class=&quot;aurora&quot;&gt;معاهم.&lt;/span&gt;" data-en-html="People I've &lt;span class=&quot;aurora&quot;&gt;worked with.&lt;/span&gt;">الناس اللي اشتغلت <span class="aurora">معاهم.</span></h2>
@@ -487,6 +490,7 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
     </form>
   </div>
 </section>
+     /HIDDEN reviews -->
 
 <section id="contact" class="section contact">
   <p class="label mono reveal"><span data-ar="تواصل / CONTACT" data-en="CONTACT">تواصل / CONTACT</span></p>
@@ -719,7 +723,8 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
   addEventListener('scroll',spy,{passive:true});spy();
 })();
 </script>
-<script src="reviews.js"></script>
+<!-- HIDDEN 2026-12-26: reviews logic kept in the repo, not loaded while the section is off -->
+<!-- <script src="reviews.js"></script> -->
 </body>
 </html>
 
