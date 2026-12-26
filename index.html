@@ -597,15 +597,18 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
         v.parentNode.appendChild(ov);
       }
     });
-    // in the middle band of the screen it plays, out of it it stops (respects data saver)
-    if(saveData||!('IntersectionObserver' in window))return;
+    // in the middle band of the screen it plays, out of it it stops
+    // (skipped for data saver / slow networks, and only once it settles there, so fast scrolling does not pull video files)
+    var conn=navigator.connection||{};
+    if(saveData||/^(slow-2g|2g)$/.test(conn.effectiveType||'')||!('IntersectionObserver' in window))return;
     var ob=new IntersectionObserver(function(es){
       es.forEach(function(e){
         var v=e.target,s=S(v);s.inView=e.isIntersecting;
         if(e.isIntersecting){
-          if(s.paused)return;
-          start(v,!!s.user);
+          if(s.paused||s.timer)return;
+          s.timer=setTimeout(function(){s.timer=0;if(s.inView&&!s.paused)start(v,!!s.user);},600);
         }else{
+          if(s.timer){clearTimeout(s.timer);s.timer=0;}
           stop(v);s.paused=false;
         }
       });
