@@ -669,7 +669,7 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
       }
       box.addEventListener('pointerdown',function(e){
         if(e.pointerType==='mouse'&&e.button!==0)return;
-        drag=true;box.setPointerCapture&&box.setPointerCapture(e.pointerId);at(e.clientX);
+        drag=true;try{box.setPointerCapture&&box.setPointerCapture(e.pointerId);}catch(err){}at(e.clientX);
       });
       box.addEventListener('pointermove',function(e){if(drag)at(e.clientX);});
       function end(){drag=false;}
