@@ -240,6 +240,7 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
 .ba>.vlink{display:table;margin-inline:auto}
 .pane{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s,background-color .4s}
 .pane:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 30px 70px -30px var(--b),0 0 0 1px #35e0c040}
+.ba{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .svc{position:relative;flex-wrap:wrap;overflow:hidden;border-radius:6px}
 .svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
 .svc:hover::before{opacity:1}
@@ -555,24 +556,33 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
   document.querySelectorAll('.pane video').forEach(function(v){
     v.addEventListener('error',function(){v.parentNode.classList.add('failed');},true);
   });
-  // videos: silent preview on hover (desktop), tap to play (touch)
+  // videos: play on their own while they sit mid-screen, silent hover preview (desktop), tap for sound (touch)
   (function(){
     var vids=[].slice.call(document.querySelectorAll('#beforeafter video'));
     if(!vids.length)return;
     var canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var saveData=!!(navigator.connection&&navigator.connection.saveData);
+    var store=[];
+    function S(v){
+      for(var i=0;i<store.length;i++)if(store[i].v===v)return store[i].s;
+      var s={user:false,paused:false,inView:false,self:false};store.push({v:v,s:s});return s;
+    }
+    function start(v,sound){
+      var s=S(v);s.self=true;v.muted=!sound;
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    }
+    function stop(v){var s=S(v);s.self=true;v.pause();}
     vids.forEach(function(v){
-      var fromHover=false;
-      v.addEventListener('play',function(){if(!fromHover)v.dataset.user='1';});
+      v.addEventListener('play',function(){var s=S(v);if(!s.self){s.user=true;s.paused=false;}s.self=false;});
+      v.addEventListener('pause',function(){var s=S(v);if(!s.self){s.paused=true;}s.self=false;});
       if(canHover){
         v.addEventListener('mouseenter',function(){
-          if(v.dataset.user==='1')return;
-          fromHover=true;v.muted=true;
-          var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+          var s=S(v);if(s.user||s.paused||!v.paused)return;
+          start(v,false);
         });
         v.addEventListener('mouseleave',function(){
-          fromHover=false;
-          if(v.dataset.user==='1')return;
-          v.pause();v.muted=false;
+          var s=S(v);if(s.user)return;
+          if(!s.inView)stop(v);
         });
       }else{
         // touch: one tap anywhere on the video starts it with sound
@@ -580,13 +590,27 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
         ov.className='tapstart';
         ov.addEventListener('click',function(e){
           e.preventDefault();e.stopPropagation();
-          v.dataset.user='1';v.muted=false;
-          var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+          var s=S(v);s.user=true;s.paused=false;
+          start(v,true);
           if(ov.parentNode)ov.parentNode.removeChild(ov);
         });
         v.parentNode.appendChild(ov);
       }
     });
+    // in the middle band of the screen it plays, out of it it stops (respects data saver)
+    if(saveData||!('IntersectionObserver' in window))return;
+    var ob=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v=e.target,s=S(v);s.inView=e.isIntersecting;
+        if(e.isIntersecting){
+          if(s.paused)return;
+          start(v,!!s.user);
+        }else{
+          stop(v);s.paused=false;
+        }
+      });
+    },{rootMargin:'-28% 0px -28% 0px',threshold:0});
+    vids.forEach(function(v){ob.observe(v);});
   })();
   // nav + progress
   var nav=document.getElementById('nav'),pr=document.getElementById('progress');
@@ -621,6 +645,15 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
     cnt.forEach(function(el){co.observe(el);});
   }
   if(!rm){
+    // project cards lift and lean a little with the mouse (touch pointers ignored)
+    document.querySelectorAll('.ba').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        if(e.pointerType==='touch')return;
+        var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        c.style.transform='perspective(1100px) rotateY('+((x-.5)*3.2)+'deg) rotateX('+(-(y-.5)*3.2)+'deg) translateY(-6px)';
+      });
+      c.addEventListener('pointerleave',function(){c.style.transform='';});
+    });
     // scroll parallax: orbs drift, marquee reacts to scroll speed
     var orbs=document.querySelectorAll('.orb'),lastY=scrollY,vel=0,trk=document.querySelector('.ribbon .track');
     (function par(){
@@ -659,6 +692,15 @@ html[lang="en"] .name{line-height:1.05;row-gap:0}
     });
     document.querySelectorAll('.svc').forEach(function(s){
       s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px');});
+    });
+    // project cards lift and lean a little with the mouse (touch pointers ignored)
+    document.querySelectorAll('.ba').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        if(e.pointerType==='touch')return;
+        var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        c.style.transform='perspective(1100px) rotateY('+((x-.5)*3.2)+'deg) rotateX('+(-(y-.5)*3.2)+'deg) translateY(-6px)';
+      });
+      c.addEventListener('pointerleave',function(){c.style.transform='';});
     });
     // hero name follows the pointer slightly
     var hi=document.querySelector('.hero-inner'),hero=document.querySelector('.hero');
